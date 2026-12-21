@@ -2,3 +2,5 @@
 
 20/12 — acordei às 12:44, dormi \~9h
 
+21/12 — acordei às 09:50, dormi \~7:30h
+
