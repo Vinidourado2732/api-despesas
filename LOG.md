@@ -9,5 +9,12 @@
 21/12 — acordei às 09:50, dormi \~7:30h
 
 
+
 22/12 — acordei às 10:58, dormi \~8:50h
+
+
+
+23/12 — acordei às 10:55, dormi \~7:50h
+
+
 
