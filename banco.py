@@ -37,6 +37,8 @@ def listar():
 
 def buscar(id: int):
     with sqlite3.connect("despesas.db") as conn:
+        conn.row_factory = sqlite3.Row
+
         cursor = conn.cursor()
 
         cursor.execute("SELECT * FROM despesas WHERE id = ?", (id,))
@@ -45,7 +47,7 @@ def buscar(id: int):
         if registro is None:
             return False
 
-        return registro
+        return dict(registro)
 
 def apagar(id: int):
     with sqlite3.connect("despesas.db") as conn:
@@ -62,7 +64,7 @@ def apagar(id: int):
         return True
 
 def atualizar(id: int, descricao: str, valor: float, data: str,  categoria: str):
-    with sqlite3 .connect("despesas.db") as conn:
+    with sqlite3.connect("despesas.db") as conn:
         cursor = conn.cursor()
 
         cursor.execute(
@@ -70,6 +72,7 @@ def atualizar(id: int, descricao: str, valor: float, data: str,  categoria: str)
             UPDATE despesas
             SET descricao = ?, valor = ?, data = ?, categoria = ? WHERE id = ?
             """, 
-            (descricao, valor, data , categoria, id))
+            (descricao, valor, data, categoria, id))
+        conn.commit()
 
         return cursor.rowcount > 0

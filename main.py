@@ -27,7 +27,7 @@ def ler_despesa(id: int):
 
     if despesa:
         return {
-            "mensage": "despesa encontrada",
+            "mensagem": "despesa encontrada",
             "dados": despesa
         }
     else:
@@ -37,7 +37,7 @@ def ler_despesa(id: int):
 def apagar_despesa(id: int):
     if apagar(id):
         return {
-            "message": "despesa apagada"
+            "mensagem": "despesa apagada"
         }
     else:
         raise HTTPException(status_code=404, detail="despesa não encontrada")
@@ -49,7 +49,7 @@ def atualizar_despesa(id: int, despesa: Despesa):
         id, despesa.descricao, despesa.valor, despesa.data, despesa.categoria
     ):
         return {
-            "message": "despesa atualizada",
+            "mensagem": "despesa atualizada",
             "dados": {"id": id, **despesa.model_dump()}
         }
     raise HTTPException(status_code=404, detail="despesa não encontrada")
