@@ -28,14 +28,48 @@ def inserir(descricao: str, valor: float, data: str, categoria: str):
 
 def listar():
     with sqlite3.connect("despesas.db") as conn:
+        conn.row_factory = sqlite3.Row
+        
         cursor = conn.cursor()
 
         cursor.execute("SELECT * FROM despesas")
-        return cursor.fetchall()
+        return [dict(row) for row in cursor.fetchall()] 
 
-if __name__ == "__main__":
-    criar_tabela()
-    novo_id = inserir("Comprar the binding of isaac repentance", 48.64, '2026-12-26', "Desejos")
-    novo_id2 = inserir("Terminar a tarefa do github", 0, '2026-12-26', "Tarefas")
-    print(f"Despesa salva com ID: {novo_id} e {novo_id2}")
-    print("Lista de despesas:", listar())
+def buscar(id: int):
+    with sqlite3.connect("despesas.db") as conn:
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT * FROM despesas WHERE id = ?", (id,))
+        registro = cursor.fetchone()
+
+        if registro is None:
+            return False
+
+        return registro
+
+def apagar(id: int):
+    with sqlite3.connect("despesas.db") as conn:
+        cursor = conn.cursor()
+
+        cursor.execute("DELETE FROM despesas WHERE id = ?", (id,))
+        conn.commit()
+
+        registro = cursor.rowcount
+
+        if registro == 0:
+            return False
+
+        return True
+
+def atualizar(id: int, descricao: str, valor: float, data: str,  categoria: str):
+    with sqlite3 .connect("despesas.db") as conn:
+        cursor = conn.cursor()
+
+        cursor.execute(
+            """
+            UPDATE despesas
+            SET descricao = ?, valor = ?, data = ?, categoria = ? WHERE id = ?
+            """, 
+            (descricao, valor, data , categoria, id))
+
+        return cursor.rowcount > 0

@@ -1,13 +1,12 @@
-import sqlite3
 from fastapi import FastAPI, HTTPException
-from banco import criar_tabela, inserir, listar
-from pydantic import BaseModel
+from banco import criar_tabela, inserir, listar, buscar, apagar, atualizar
+from pydantic import BaseModel, Field
 
 criar_tabela()
 
 class Despesa(BaseModel):
-    descricao: str
-    valor: float
+    descricao: str = Field(min_length=1)
+    valor: float = Field(gt=0)
     data: str
     categoria: str
 
@@ -20,43 +19,40 @@ async def criar_despesa(despesa: Despesa):
 
 @app.get("/despesas")
 def listar_despesas():
-    registro = listar()
-    resultado = []
-    for item in registro:
-        resultado.append({
-            "id": item[0],
-            "descricao": item[1],
-            "valor": item[2],
-            "data": item[3],
-            "categoria": item[4]
-        })
-    return resultado
+    return listar()
 
 @app.get("/despesas/{id}")
 def ler_despesa(id: int):
-    registro = listar()
+    despesa = buscar(id)
 
-    for item in registro:
-        if item[0] == id:
-            return {
-                "id": item[0],
-                "descricao": item[1],
-                "valor": item[2],
-                "data": item[3],
-                "categoria": item[4]
-            }
-    raise HTTPException(status_code=404, detail="id não encontrado")
+    if despesa:
+        return {
+            "mensage": "despesa encontrada",
+            "dados": despesa
+        }
+    else:
+       raise HTTPException(status_code=404, detail="despesa não encontrada")
 
 @app.delete("/despesas/{id}")
 def apagar_despesa(id: int):
-    with sqlite3.connect("despesas.db") as conn:
-        cursor = conn.cursor()
-        cursor.execute("DELETE FROM despesas WHERE id = ?", (id,))
-        conn.commit()
+    if apagar(id):
+        return {
+            "message": "despesa apagada"
+        }
+    else:
+        raise HTTPException(status_code=404, detail="despesa não encontrada")
 
-        if cursor.rowcount == 0:
-            raise HTTPException(status_code=404, detail="id não encontrado")
-    return {"message": "despesa apagada"}
+@app.put("/despesas/{id}")
+def atualizar_despesa(id: int, despesa: Despesa):
+    
+    if atualizar(
+        id, despesa.descricao, despesa.valor, despesa.data, despesa.categoria
+    ):
+        return {
+            "message": "despesa atualizada",
+            "dados": {"id": id, **despesa.model_dump()}
+        }
+    raise HTTPException(status_code=404, detail="despesa não encontrada")
 
 @app.get("/health")
 def health():
