@@ -20,3 +20,7 @@
 
 24/12 — acordei às 11:38, dormi \~8:00h
 
+
+
+24/12 — acordei às 10:44, dormi \~7:44h
+
