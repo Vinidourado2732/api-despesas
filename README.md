@@ -91,25 +91,15 @@ uvicorn main:app --reload
 
 
 ```json
-
-\[
-
-&#x20; {
-
-&#x20;   "id": 4,
-
-&#x20;   "descricao": "mercado",
-
-&#x20;   "valor": 500,
-
-&#x20;   "data": "2026/12/25",
-
-&#x20;   "categoria": "gastos"
-
-&#x20; }
-
+[
+  {
+    "id": 4,
+    "descricao": "mercado",
+    "valor": 500,
+    "data": "2026/12/25",
+    "categoria": "gastos"
+  }
 ]
-
 ```
 
 
