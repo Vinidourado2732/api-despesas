@@ -26,7 +26,7 @@ python -m venv .venv
 
 2. **Ativar o ambiente virtual**
 
-***Linux/macOS:**
+* **Linux/macOS:**
 
 ```bash
 
@@ -34,7 +34,7 @@ source .venv/bin/activate
 
 ```
 
-***Windows:**
+* **Windows:**
 
 ```bash
 
