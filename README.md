@@ -2,67 +2,95 @@
 
 
 
-API REST simples feita com FastAPI e sqlite3 para gerenciamento de despesas pessoais
+API REST simples feita com FastAPI e sqlite3 para gerenciamento de despesas pessoais.
 
 
 
-\# Como rodar o projeto
+\## Como rodar o projeto
 
 
 
-Execute os 4 comandos no terminal:
+Execute os 4 passos abaixo no terminal:
 
 
 
-1. \*\*criar o ambiente virtual\*\*
+1\. \*\*Criar o ambiente virtual\*\*
 
-&#x20;  ```bash
+```bash
 
-&#x20;  python -m venv .venv
+python -m venv .venv
 
-
-
-2\. \*\*ativar o ambiente virtual\*\*
-
-&#x20; Linux/macOS: source .venv/bin/activate
-
-&#x20; Windows: .venv\\Scripts\\activate
+```
 
 
 
-3\. \*\*instale as dependências\*\*
+2\. \*\*Ativar o ambiente virtual\*\*
 
-&#x20; pip install -r requirements.txt
+\* \*\*Linux/macOS:\*\*
 
+```bash
 
+source .venv/bin/activate
 
-4\. \*\*ativar o servidor\*\*
+```
 
-&#x20; uvicorn main:app --reload
+\* \*\*Windows:\*\*
 
+```bash
 
+.venv\\Scripts\\activate
 
-Lista de Endpoints:
-
-
-
-GET /health — Verifica se a API está online.
-
-POST /despesas — Cadastra uma nova despesa.
-
-GET /despesas — Lista todas as despesas cadastradas.
-
-GET /despesas/{id} — Busca uma despesa específica pelo ID.
-
-PUT /despesas/{id} — Atualiza os dados de uma despesa existente.
-
-DELETE /despesas/{id} — Remove uma despesa pelo ID.
+```
 
 
 
-Exemplo de resposta de GET /despesas:
+3\. \*\*Instalar as dependências\*\*
+
+```bash
+
+pip install -r requirements.txt
+
+```
 
 
+
+4\. \*\*Ativar o servidor\*\*
+
+```bash
+
+uvicorn main:app --reload
+
+```
+
+
+
+\---
+
+
+
+\## Lista de Endpoints
+
+
+
+\* `GET /health` — Verifica se a API está online.
+
+\* `POST /despesas` — Cadastra uma nova despesa.
+
+\* `GET /despesas` — Lista todas as despesas cadastradas.
+
+\* `GET /despesas/{id}` — Busca uma despesa específica pelo ID.
+
+\* `PUT /despesas/{id}` — Atualiza os dados de uma despesa existente.
+
+\* `DELETE /despesas/{id}` — Remove uma despesa pelo ID.
+
+
+
+\### Exemplo de resposta (`GET /despesas`)
+
+
+
+```json
 
 \[
 
@@ -82,19 +110,23 @@ Exemplo de resposta de GET /despesas:
 
 ]
 
-
-
-Para testar no navegador: abra http://127.0.0.1:8000/docs
-
-
-
-Lista de erros: 
+```
 
 
 
-404 quando o id não existe.
-
-422 quando valor <= 0 ou descrição vazia.
+\## Como testar
 
 
+
+Com o servidor rodando, abra a documentação no navegador: \[http://127.0.0.1:8000/docs]
+
+
+
+\## Lista de Erros
+
+
+
+\* `404` — Quando o ID informado não existe.
+
+\* `422` — Quando o valor é menor ou igual a 0 (`<= 0`) ou a descrição está vazia.
 
