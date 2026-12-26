@@ -63,7 +63,7 @@ def apagar(id: int):
 
         return True
 
-def atualizar(id: int, descricao: str, valor: float, data: str,  categoria: str):
+def atualizar(id: int, descricao: str, valor: float, data: str, categoria: str):
     with sqlite3.connect("despesas.db") as conn:
         cursor = conn.cursor()
 
